@@ -14,7 +14,9 @@ const handleWebhook = (req, res) => {
   if (!expected || !received || !safeEqual(received, expected)) {
     return res.status(403).json({ error: "Forbidden" });
   }
-  bot.processUpdate(req.body);
+  bot.handleUpdate(req.body).catch((error) => {
+    console.error("Telegram update error:", error.message);
+  });
   res.sendStatus(200);
 };
 
