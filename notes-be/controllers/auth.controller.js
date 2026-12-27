@@ -33,7 +33,7 @@ const requestLogin = async (req, res) => {
 
 const verifyLoginToken = async (req, res) => {
   try {
-    const { loginToken } = req.body;
+    const loginToken = typeof req.body.loginToken === "string" ? req.body.loginToken : "";
     const result = await verifyLoginTokenService(loginToken);
 
     if (result.status === "pending") {
